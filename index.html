@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Code Scanner / Generator</title>
+
+  <!-- styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- qrcode generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- qr scanner -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <!-- sweetalert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <div class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="logo">QR</div>
+        <h2>QR Tools</h2>
+      </a>
+
+      <div class="nav-actions">
+        <button id="btn-start" class="btn"><i class="fa fa-play"></i> Start</button>
+        <button id="btn-stop" class="btn secondary"><i class="fa fa-stop"></i> Stop</button>
+        <button id="btn-clear" class="btn secondary"><i class="fa fa-trash"></i> Clear QR</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="card">
+      <h1>Scan QR Codes</h1>
+
+      <div class="layout">
+        <!-- Scanner -->
+        <div>
+          <div class="card">
+            <div class="section-title">Scanner</div>
+            <div id="my-qr-reader"></div>
+
+            <div class="camera-tools">
+              <select id="camera-select"></select>
+              <button id="btn-scan-now" class="btn secondary">Scan Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generator -->
+        <aside>
+          <div class="card">
+            <div class="section-title">QR Code Generator</div>
+            <p>Enter text or URL to generate QR code</p>
+
+            <form id="qr-generation-form" onsubmit="return false;">
+              <div class="generator-controls">
+                <input type="text" id="qr-content" placeholder="Enter QR content" autocomplete="off" />
+                <button id="generate-btn" class="btn" type="button">
+                  <i class="fa fa-qrcode"></i> Generate
+                </button>
+              </div>
+            </form>
+
+            <div id="qr-code" class="qr-preview"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer>QR Scanner & Generator — built with html5-qrcode + qrcode.js</footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
